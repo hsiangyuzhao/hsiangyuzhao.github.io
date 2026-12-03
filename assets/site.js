@@ -1,25 +1,10 @@
 (() => {
-  const revealItems = document.querySelectorAll('[data-reveal]');
-  const navLinks = [...document.querySelectorAll('.nav-links a')];
-  const sections = navLinks.map((link) => document.querySelector(link.hash));
-  const footer = document.querySelector('.site-footer');
-
   const year = document.querySelector('[data-year]');
-  if (year) year.textContent = String(new Date().getFullYear());
+  year.textContent = String(new Date().getFullYear());
 
-  if (!('IntersectionObserver' in window)) {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-    return;
-  }
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0 });
-  revealItems.forEach((item) => revealObserver.observe(item));
+  const indexLinks = [...document.querySelectorAll('.section-index a')];
+  const sections = indexLinks.map((link) => document.querySelector(link.hash));
+  const footer = document.querySelector('.site-footer');
 
   // A section is current while it crosses a thin band in the upper third of
   // the viewport. The last section may be too short to reach that band, so it
@@ -31,8 +16,11 @@
     const current = atPageEnd
       ? sections[sections.length - 1]
       : sections.find((section) => sectionsInBand.has(section));
-    navLinks.forEach((link, index) => {
-      link.classList.toggle('is-active', sections[index] === current);
+    indexLinks.forEach((link, index) => {
+      const isCurrent = sections[index] === current;
+      link.classList.toggle('is-active', isCurrent);
+      if (isCurrent) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   };
 

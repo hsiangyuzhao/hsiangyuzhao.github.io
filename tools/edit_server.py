@@ -44,7 +44,7 @@ def resolve_html_path(url_path):
     """Maps a URL path to an existing .html file inside the repository.
 
     Args:
-        url_path: Path component of a URL, e.g. '/design-variants/b3/'.
+        url_path: Path component of a URL, e.g. '/index.html'.
 
     Returns:
         The absolute real path of the file.

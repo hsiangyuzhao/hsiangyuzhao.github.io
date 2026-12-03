@@ -1,17 +1,41 @@
+/* Homepage layout: a deep-blue profile panel.
+   Desktop: a solid deep-blue panel pinned to the viewport's left edge holds
+   the identity in white (portrait, large two-line name, links) and the
+   section index; a wide reading column fills most of the remaining
+   width on a light page. Below 900px the panel becomes a centered
+   deep-blue profile block above the content. */
+
 :root {
-  --text: #1f2328;
-  --text-secondary: #57606a;
-  --accent: #2a6db0;
-  --accent-strong: #1f5690;
-  --accent-tint: #eef4fa;
-  --accent-line: #d6e4f0;
-  --divider: #eaeef2;
-  --bg: #ffffff;
-  --content-width: 780px;
-  --gutter: 24px;
-  --header-offset: 72px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
-  --font-serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --ink: #1d2730;
+  --text: #3a4650;
+  --muted: #66717a;
+  --muted-band: #56616b; /* muted text on the blue-gray footer band */
+  --blue: #0868c9;
+  --blue-strong: #0656a6;
+  --cyan: #4b9eb7;
+  --page: #f8f9fa;
+  --band: #e9eef2;
+  --white: #fff;
+  /* Panel colours. Contrast on --deep: white 9.5:1, --on-deep-muted 6.5:1,
+     --cyan-light 5.6:1. */
+  --deep: #0b4584;
+  --on-deep-muted: rgba(255, 255, 255, 0.78);
+  --on-deep-line: rgba(255, 255, 255, 0.2);
+  --cyan-light: #8fd0e3;
+  --line: rgba(29, 39, 48, 0.12);
+  --line-soft: rgba(29, 39, 48, 0.07);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  --panel: 344px;
+  --panel-pad: 38px;
+  /* The panel already owns the left edge, so the reading column takes most of
+     the remaining width instead of a narrow centered strip. */
+  --content: 860px;
+  --pad: 40px;
+  /* Height of everything in the panel except the portrait; the portrait
+     takes what is left of the viewport. */
+  --panel-chrome: 540px;
+  --panel-chrome-extra: 0px; /* a narrow panel wraps the links onto a third row */
+  --fast: 150ms ease;
 }
 
 *,
@@ -21,19 +45,24 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--header-offset);
   -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   margin: 0;
   color: var(--text);
-  background: var(--bg);
-  font-family: var(--font-sans);
+  background: var(--page);
+  font-family: var(--font);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 h1,
@@ -55,180 +84,537 @@ img {
 }
 
 a {
-  color: var(--accent);
+  color: var(--blue);
   text-decoration: none;
-  text-underline-offset: 2px;
-  transition: color 150ms ease;
+  text-underline-offset: 3px;
+  transition: color var(--fast);
 }
 
 a:hover {
-  color: var(--accent-strong);
+  color: var(--blue-strong);
   text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .skip-link {
   position: absolute;
-  z-index: 100;
+  z-index: 10;
   top: -48px;
   left: 8px;
   padding: 8px 12px;
-  color: var(--bg);
-  background: var(--text);
+  color: var(--deep);
+  background: var(--white);
 }
 
 .skip-link:focus {
   top: 8px;
 }
 
-/* Header */
+/* Wordmark: the site's own "XZ." signature, used in the panel and footer. */
 
-.site-header {
-  position: sticky;
-  z-index: 50;
-  top: 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--divider);
+.wordmark {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 8px 28px;
-  max-width: calc(var(--content-width) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 14px var(--gutter);
-}
-
-.nav-brand {
-  color: var(--text);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.nav-brand:hover {
-  color: var(--accent);
+.wordmark:hover {
+  color: var(--ink);
   text-decoration: none;
 }
 
-.nav-links {
-  display: flex;
-  gap: 20px;
+.wordmark span {
+  color: var(--blue);
 }
 
-.nav-links a {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
+/* Layout: the panel column starts at the viewport edge; the reading column
+   is centered in what remains. */
 
-.nav-links a:hover,
-.nav-links a.is-active {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.nav-cv {
-  margin-left: auto;
-  padding: 3px 12px;
-  color: var(--accent);
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-line);
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.nav-cv:hover {
-  text-decoration: none;
-}
-
-/* Hero */
-
-main {
-  max-width: calc(var(--content-width) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 0 var(--gutter) 80px;
-}
-
-.hero {
+.layout {
   display: grid;
-  grid-template-columns: 176px minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
-  padding-top: 64px;
+  grid-template-columns: var(--panel) minmax(0, 1fr);
 }
 
-.avatar {
-  width: 176px;
-  height: 176px;
-  border: 1px solid var(--accent-line);
-  border-radius: 50%;
-  object-fit: cover;
+.content {
+  min-width: 0;
 }
 
-h1 {
-  font-family: var(--font-serif);
-  font-size: 2.25rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+/* Panel. Everything inside is set in white on the deep blue; the strong
+   figure-ground contrast is what makes the identity read first. */
+
+.sidebar {
+  color: var(--white);
+  background: var(--deep);
 }
 
-.hero-role {
-  margin: 6px 0 20px;
-  color: var(--text-secondary);
-  font-size: 1.05rem;
+.sidebar a:focus-visible {
+  outline-color: var(--white);
 }
 
-.hero-body > p + p {
-  margin-top: 14px;
+.profile {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  padding: 30px var(--panel-pad) 26px;
+  overflow-y: auto;
+  scrollbar-color: var(--on-deep-line) transparent;
+  scrollbar-width: thin;
 }
 
-.hero-body .photography-note {
-  color: var(--text-secondary);
-}
-
-.tags {
+.profile-top {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.sidebar .wordmark,
+.sidebar .wordmark:hover {
+  color: var(--white);
+}
+
+.sidebar .wordmark span {
+  color: var(--cyan-light);
+}
+
+.cv-button {
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: var(--deep);
+  background: var(--white);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: background-color var(--fast);
+}
+
+.cv-button:hover {
+  color: var(--deep);
+  background: var(--cyan-light);
+  text-decoration: none;
+}
+
+/* The source photo is 2:3 (face at about 45% of its height). A 4:5 crop
+   anchored low keeps the face, the thumbs-up and the bouquet in frame. The
+   portrait fills the panel width when the viewport is tall enough and
+   narrows on short viewports so the section index stays in view. */
+.portrait {
+  width: clamp(180px, (100vh - var(--panel-chrome) - var(--panel-chrome-extra)) * 0.8, 100%);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: 50% 85%;
+  background: var(--on-deep-line);
+}
+
+.identity {
+  margin-top: 24px;
+}
+
+.identity h1 {
+  color: var(--white);
+  font-size: clamp(46px, 6.6vh, 60px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+
+.name-line {
+  display: block;
+}
+
+
+.role {
+  margin-top: 12px;
+  color: var(--on-deep-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.sidebar .role a {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.sidebar .role a:hover {
+  color: var(--cyan-light);
+}
+
+/* Interests as one quiet line of text, so nothing competes with the name. */
+.tags {
+  margin-top: 12px;
+  color: var(--on-deep-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
 }
 
 .tags li {
-  padding: 2px 12px;
-  color: var(--accent);
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-line);
-  border-radius: 999px;
-  font-size: 0.85rem;
+  display: inline;
+  white-space: nowrap;
+}
+
+.tags li:not(:last-child)::after {
+  margin-left: 0.4em;
+  color: var(--cyan-light);
+  content: "·";
 }
 
 .profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 18px;
-  font-size: 0.92rem;
+  gap: 2px 16px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
 }
 
 .profile-links a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--text-secondary);
+  color: var(--white);
 }
 
 .profile-links a:hover {
-  color: var(--accent);
+  color: var(--cyan-light);
 }
 
 .profile-links svg {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--cyan-light);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* Section index */
+
+.section-index {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--on-deep-line);
+}
+
+.section-index ul {
+}
+
+.section-index li {
+}
+
+.section-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 0;
+  color: var(--on-deep-muted);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.55;
+}
+
+
+.section-index a:hover,
+.section-index a.is-active {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.section-index a:hover::before,
+.section-index a.is-active::before {
+  color: var(--cyan-light);
+}
+
+.section-index a.is-active::after {
+  align-self: center;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyan-light);
+  content: "";
+}
+
+/* On shorter desktop viewports the index folds into two columns (01–03,
+   04–06), which buys the portrait about 70px. */
+@media (min-width: 900px) and (max-height: 940px) {
+  :root {
+    --panel-chrome: 470px;
+  }
+
+  .section-index ul {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    column-gap: 20px;
+  }
+}
+
+/* Laptop heights (768px and below): tighter spacing, larger allowance for
+   the type, which shrinks more slowly than the viewport. */
+@media (min-width: 900px) and (max-height: 820px) {
+  :root {
+    --panel-chrome: 490px;
+  }
+
+  .profile {
+    padding-top: 22px;
+  }
+
+  .profile-top {
+    margin-bottom: 16px;
+  }
+
+  .identity {
+    margin-top: 18px;
+  }
+}
+
+/* Reading column */
+
+main {
+  max-width: calc(var(--content) + 2 * var(--pad));
+  margin-inline: auto;
+  padding: 30px var(--pad) 40px;
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --pad: clamp(48px, 5vw, 80px);
+  }
+}
+
+.about p + p {
+  margin-top: 12px;
+}
+
+.about .photography-note {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.section {
+  margin-top: 64px;
+  scroll-margin-top: 24px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+
+.section-head > a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Research */
+
+.research-list li {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 28px;
+  padding: 16px 0;
+}
+
+.research-list li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.research-list h3 {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.research-list p {
+  font-size: 15px;
+}
+
+/* News: a fixed-height scroll box so the list can grow without pushing the
+   page down; the height cuts the next row in half as a cue to scroll. */
+
+.news-list {
+  max-height: 258px;
+  padding-right: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--line);
+}
+
+.news-list:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.news-list li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.news-list time {
+  color: var(--blue);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.58;
+}
+
+.news-list p {
+  font-size: 15.5px;
+}
+
+.news-list em {
+  color: var(--ink);
+}
+
+/* Publications */
+
+.pub-year {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 30px 0 4px;
+  color: var(--ink);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+}
+
+.pub-year::after {
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+  content: "";
+}
+
+.section-head + .pub-year {
+  margin-top: 0;
+}
+
+/* Every entry reserves the left thumbnail column so titles line up whether or
+   not a figure exists yet; adding one only requires its .pub-thumb link. */
+.pub {
+  display: grid;
+  padding: 14px 0;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.pub-thumb {
+  grid-row: 1;
+  grid-column: 1;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.pub-thumb img {
+  width: 100%;
+  height: auto;
+}
+
+.pub-body {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.pub-title {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+.pub-title a {
+  color: var(--ink);
+}
+
+.pub-title a:hover {
+  color: var(--blue);
+}
+
+.pub-authors {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.pub-venue {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Paper resources (arXiv, code) sit on their own quiet row under the venue. */
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.pub-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+
+.pub-links a:hover {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.pub-links svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -236,375 +622,310 @@ h1 {
   stroke-width: 1.8;
 }
 
-/* Sections */
-
-.section {
-  padding-top: 64px;
-}
-
-h2 {
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--accent-line);
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.section-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--accent-line);
-}
-
-.section-heading h2 {
-  margin-bottom: 0;
-  border-bottom: 0;
-}
-
-.section-heading a {
-  font-size: 0.9rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-/* Research */
-
-.research-list li + li {
+.pub-note {
   margin-top: 14px;
-}
-
-.research-list h3 {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.research-list p {
-  margin-top: 2px;
-  color: var(--text-secondary);
-}
-
-/* News */
-
-.news-list {
-  border-left: 2px solid var(--accent-line);
-}
-
-.news-list li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0 14px;
-  align-items: baseline;
-  padding: 8px 0 8px 22px;
-}
-
-.news-list li::before {
-  position: absolute;
-  top: 17px;
-  left: -5px;
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  border-radius: 50%;
-  content: "";
-}
-
-.news-list time {
-  color: var(--accent);
-  font-size: 0.85rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Publications */
-
-.pub-year {
-  margin: 28px 0 4px;
-  color: var(--accent);
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-.section-heading + .pub-year {
-  margin-top: 0;
-}
-
-.pub {
-  padding: 16px 0;
-}
-
-.pub + .pub {
-  border-top: 1px solid var(--divider);
-}
-
-/* The two-column layout keys off the thumbnail element itself, so adding a
-   figure to an entry only requires inserting its .pub-thumb link. */
-.pub:has(> .pub-thumb) {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-
-.pub-thumb {
-  display: block;
-  width: 200px;
-  padding: 4px;
-  background: var(--bg);
-  border: 1px solid var(--divider);
-  border-radius: 4px;
-}
-
-.pub-thumb img {
-  width: 100%;
-  height: auto;
-  max-height: 120px;
-  object-fit: contain;
-}
-
-.pub-title {
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.pub-title a {
-  color: var(--text);
-}
-
-.pub-title a:hover {
-  color: var(--accent);
-}
-
-.pub-authors {
-  margin-top: 4px;
-  color: var(--text-secondary);
-  font-size: 0.92rem;
-}
-
-.pub-authors strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.pub-venue {
-  margin-top: 2px;
-  color: var(--accent);
-  font-size: 0.92rem;
-  font-weight: 500;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 /* Experience and education */
 
 .entry {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 24px;
-  padding: 14px 0;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 8px 0;
 }
 
-.entry + .entry {
-  border-top: 1px solid var(--divider);
+/* Official institution marks, boxed on white so crests and app icons sit at
+   the same visual size. */
+.entry-logo {
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  object-fit: contain;
 }
 
 .entry h3 {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
 }
 
 .entry h3 a {
-  color: var(--text);
+  color: var(--ink);
 }
 
 .entry h3 a:hover {
-  color: var(--accent);
+  color: var(--blue);
 }
 
+/* Three tiers: institution (bold), role or degree (regular ink), then what
+   the work was (muted). */
 .entry-role {
-  margin-top: 2px;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+  margin-top: 1px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.entry-desc {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 14.5px;
 }
 
 .entry-supervisor {
-  margin-top: 2px;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .entry-date {
-  flex: none;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+  color: var(--ink);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.7;
   white-space: nowrap;
 }
 
-/* Contact and footer */
-
-#contact p + p {
-  margin-top: 12px;
-}
-
-.contact-email {
-  font-size: 1.1rem;
-  font-weight: 500;
-}
-
-.contact-personal {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-}
+/* Footer */
 
 .site-footer {
+  border-top: 1px solid var(--line-soft);
+  background: var(--band);
+}
+
+.footer-inner {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 0.3em;
-  max-width: calc(var(--content-width) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 24px var(--gutter) 32px;
-  color: var(--text-secondary);
-  border-top: 1px solid var(--divider);
-  font-size: 0.85rem;
-  text-align: center;
+  align-items: center;
+  gap: 8px 20px;
+  max-width: calc(var(--content) + 2 * var(--pad));
+  margin-inline: auto;
+  padding: 28px var(--pad) 32px;
+  color: var(--muted-band);
+  font-size: 13.5px;
 }
 
-.footer-links::before {
-  margin-right: 0.3em;
-  content: "·";
+/* The personal address gets its own line under the main footer row. */
+.footer-email {
+  order: 1;
+  flex-basis: 100%;
 }
 
-.site-footer a {
-  color: var(--text-secondary);
+.footer-links {
+  margin-left: auto;
 }
 
-.site-footer a:hover {
-  color: var(--accent);
+.site-footer p a {
+  color: var(--text);
 }
 
-/* Scroll-in fade, only when JS can reveal the content again. */
-
-.js [data-reveal] {
-  opacity: 0;
-  transition: opacity 300ms ease;
+.site-footer p a:hover {
+  color: var(--blue);
 }
 
-.js [data-reveal].is-visible {
-  opacity: 1;
-}
+/* Narrower desktops: the panel narrows before the reading column does. */
 
-@media (max-width: 720px) {
-  /* The wrapped header is ~120px tall on phones; scrolling it away keeps the
-     viewport for content. */
+@media (max-width: 1279px) {
   :root {
-    --gutter: 20px;
-    --header-offset: 16px;
+    --panel: 312px;
+    --panel-pad: 32px;
+  }
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --panel: 292px;
+    --panel-pad: 28px;
+    --panel-chrome-extra: 26px;
+    --pad: 36px;
   }
 
-  .site-header {
+  .research-list li {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+
+/* Tablet and phone: the panel becomes a centered deep-blue profile block. */
+
+@media (max-width: 899px) {
+  :root {
+    --content: 700px;
+    --pad: 28px;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .profile {
     position: static;
-  }
-
-  .nav {
-    flex-wrap: wrap;
-    padding-top: 12px;
-    padding-bottom: 0;
-  }
-
-  .nav-links {
-    order: 3;
-    flex-basis: 100%;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    padding-bottom: 10px;
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-top: 40px;
-  }
-
-  .avatar {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto;
-  }
-
-  .hero-body h1,
-  .hero-role {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: calc(var(--content) + 2 * var(--pad));
+    max-height: none;
+    margin-inline: auto;
+    padding: 22px var(--pad) 22px;
+    overflow: visible;
     text-align: center;
   }
 
-  h1 {
-    font-size: 2rem;
+  .profile-top {
+    align-self: stretch;
+    margin-bottom: 22px;
+  }
+
+  /* 3:4 anchored at the bottom: the full figure shows, face a little above
+     the middle, thumbs-up and bouquet running to the lower edge. */
+  .portrait {
+    width: clamp(220px, 64vw, 260px);
+    aspect-ratio: 3 / 4;
+    border-radius: 18px;
+    object-position: 50% 100%;
+  }
+
+  .identity {
+    margin-top: 22px;
+  }
+
+  .identity h1 {
+    font-size: clamp(38px, 12vw, 56px);
+    line-height: 1;
+  }
+
+  .name-line {
+    display: inline;
+  }
+
+  .role {
+    margin-top: 10px;
+  }
+
+  .tags {
+    max-width: 440px;
+  }
+
+  .profile-links {
+    justify-content: center;
+    gap: 4px 18px;
+    max-width: 480px;
+  }
+
+  .section-index {
+    align-self: stretch;
+    margin-top: 20px;
+    padding-top: 14px;
+  }
+
+  .section-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 22px;
+  }
+
+  .section-index a.is-active::after {
+    content: none;
+  }
+
+  main {
+    padding: 44px var(--pad) 32px;
+  }
+
+  .footer-inner {
+    padding: 24px var(--pad) 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Stacked news rows are taller on phones; keep about three in view. */
+  .news-list {
+    max-height: 300px;
+  }
+
+  :root {
+    --pad: 20px;
+  }
+
+  body {
+    font-size: 15.5px;
+  }
+
+  .profile {
+    padding-top: 18px;
+  }
+
+  .profile-top {
+    margin-bottom: 18px;
+  }
+
+  .section-index ul {
+    gap: 2px 16px;
   }
 
   .section {
-    padding-top: 52px;
+    margin-top: 52px;
   }
 
-  .pub:has(> .pub-thumb) {
+  .section-head h2 {
+    font-size: 24px;
+  }
+
+  .research-list li,
+  .news-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .pub {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
+  .pub-thumb,
+  .pub-body {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
   .pub-thumb {
-    width: 100%;
-    max-width: 320px;
+    max-width: 360px;
   }
 
   .pub-thumb img {
-    max-height: 200px;
-  }
-
-  .site-footer {
-    flex-direction: column;
-  }
-
-  .footer-links::before {
-    content: none;
-  }
-}
-
-@media (max-width: 420px) {
-  :root {
-    --gutter: 16px;
-  }
-
-  .news-list li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .news-list li::before {
-    top: 15px;
+    max-height: 150px;
   }
 
   .entry {
-    flex-direction: column;
-    gap: 2px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 2px 14px;
+  }
+
+  .entry-logo {
+    grid-row: 1 / span 2;
+    width: 36px;
+    height: 36px;
   }
 
   .entry-date {
-    order: -1;
-    font-size: 0.85rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+    grid-row: 1;
+    grid-column: 2;
+    color: var(--blue);
+    font-size: 13px;
   }
 
-  .js [data-reveal] {
-    opacity: 1;
-    transition: none;
+  .entry-body {
+    grid-column: 2;
+  }
+
+  .footer-links {
+    margin-left: 0;
   }
 }
