@@ -468,7 +468,7 @@ main {
    page down; the height cuts the next row in half as a cue to scroll. */
 
 .news-list {
-  max-height: 232px;
+  max-height: 258px;
   padding-right: 10px;
   overflow-y: auto;
   overscroll-behavior: contain;
