@@ -643,9 +643,18 @@ main {
   color: var(--blue);
 }
 
+/* Three tiers: institution (bold), role or degree (regular ink), then what
+   the work was (muted). */
 .entry-role {
-  margin-top: 2px;
+  margin-top: 1px;
+  color: var(--ink);
   font-size: 15px;
+}
+
+.entry-desc {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 14.5px;
 }
 
 .entry-supervisor {
