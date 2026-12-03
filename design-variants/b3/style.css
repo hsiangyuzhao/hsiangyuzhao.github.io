@@ -584,28 +584,37 @@ main {
 }
 
 .pub-venue {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   color: var(--blue);
   font-size: 14px;
   font-weight: 600;
 }
 
-.pub-code {
-  flex: none;
-  margin-left: auto;
+/* Paper resources (arXiv, code) sit on their own quiet row under the venue. */
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.pub-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--muted);
-  line-height: 0;
 }
 
-.pub-code:hover {
-  color: var(--ink);
+.pub-links a:hover {
+  color: var(--blue);
+  text-decoration: none;
 }
 
-.pub-code svg {
-  width: 20px;
-  height: 20px;
+.pub-links svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -689,6 +698,12 @@ main {
   padding: 28px var(--pad) 32px;
   color: var(--muted-band);
   font-size: 13.5px;
+}
+
+/* The personal address gets its own line under the main footer row. */
+.footer-email {
+  order: 1;
+  flex-basis: 100%;
 }
 
 .footer-links {
