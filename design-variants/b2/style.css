@@ -251,9 +251,6 @@ strong {
   display: block;
 }
 
-.name-dot {
-  color: var(--blue);
-}
 
 .role {
   margin-top: 14px;

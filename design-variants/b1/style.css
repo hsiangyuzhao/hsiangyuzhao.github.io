@@ -1,6 +1,6 @@
 /* Variant B1 — "Profile Sidebar, big identity".
    Desktop: a sticky profile column on a cool blue-gray band with a
-   full-width portrait and a large two-line name, the numbered section index
+   full-width portrait and a large two-line name, the section index
    below it, and a single reading column on the right. Below 900px the
    profile becomes a centered vertical stack above the content. */
 
@@ -222,9 +222,6 @@ strong {
   display: block;
 }
 
-.name-dot {
-  color: var(--blue);
-}
 
 .role {
   margin-top: 12px;
