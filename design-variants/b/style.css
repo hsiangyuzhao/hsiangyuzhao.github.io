@@ -1,0 +1,857 @@
+/* Variant B — "Profile Sidebar".
+   Desktop: a sticky profile column on a paper band, a single reading column
+   on the right. Below 900px the sidebar becomes a top profile block. */
+
+:root {
+  --ink: #1d2730;
+  --text: #3a4650;
+  --muted: #69747d;
+  --faint: #8d969d;
+  --blue: #0868c9;
+  --teal: #2f8195;
+  --page: #fbfbf9;
+  --band: #f2f1ec;
+  --cool: #e9eef2;
+  --line: rgba(29, 39, 48, 0.12);
+  --line-soft: rgba(29, 39, 48, 0.07);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  --sidebar: 264px;
+  --content: 700px;
+  --gap: clamp(48px, 7vw, 104px);
+  --pad: 40px;
+  --fast: 150ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--page);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color var(--fast);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: -48px;
+  left: 8px;
+  padding: 8px 12px;
+  color: #fff;
+  background: var(--ink);
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Wordmark: the site's own "XZ." signature, used in the sidebar and footer. */
+
+.wordmark {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.wordmark:hover {
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: var(--blue);
+}
+
+/* Layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, var(--content));
+  justify-content: center;
+  column-gap: var(--gap);
+  padding-inline: var(--pad);
+}
+
+/* The paper band runs from the viewport's left edge to halfway into the gap,
+   so the sidebar reads as a panel without a boxed card. */
+.sidebar {
+  position: relative;
+}
+
+.sidebar::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: -100vw;
+  right: calc(var(--gap) / -2);
+  border-right: 1px solid var(--line-soft);
+  background: var(--band);
+  content: "";
+}
+
+.profile {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  padding: 28px 0 24px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cv-button {
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  transition: background-color var(--fast);
+}
+
+.cv-button:hover {
+  color: #fff;
+  background: var(--blue);
+  text-decoration: none;
+}
+
+/* The source photo is 2:3; a 4:5 crop anchored low keeps the face, the
+   thumbs-up and the bouquet in frame. On short desktop viewports the
+   portrait narrows (about 570px of the sidebar is not portrait), so the
+   whole sidebar, section index included, stays in view. */
+.portrait {
+  width: clamp(150px, (100vh - 570px) * 0.8, 100%);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: 50% 74%;
+  background: var(--cool);
+}
+
+.identity {
+  margin-top: 16px;
+}
+
+.identity h1 {
+  color: var(--ink);
+  font-size: 27px;
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.role {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tags li {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--page);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 2px 20px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+}
+
+.profile-links a:hover {
+  color: var(--teal);
+}
+
+.profile-links svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* Section index, numbered to match the section kickers. */
+
+.section-index {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.section-index ul {
+  counter-reset: index;
+}
+
+.section-index li {
+  counter-increment: index;
+}
+
+.section-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.55;
+}
+
+.section-index a::before {
+  min-width: 18px;
+  color: var(--faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  content: counter(index, decimal-leading-zero);
+  transition: color var(--fast);
+}
+
+.section-index a:hover,
+.section-index a.is-active {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.section-index a:hover::before,
+.section-index a.is-active::before {
+  color: var(--blue);
+}
+
+.section-index a.is-active::after {
+  align-self: center;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
+}
+
+/* Reading column */
+
+main {
+  min-width: 0;
+  padding: 72px 0 40px;
+  counter-reset: section;
+}
+
+.about p + p {
+  margin-top: 16px;
+}
+
+.about p:first-child {
+  color: var(--ink);
+  font-size: 18.5px;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+
+.about .photography-note {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.section {
+  margin-top: 64px;
+  scroll-margin-top: 24px;
+  counter-increment: section;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.section-head h2::before {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  content: counter(section, decimal-leading-zero);
+}
+
+.section-head > a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Research */
+
+.research-list li {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 28px;
+  padding: 16px 0;
+}
+
+.research-list li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.research-list h3 {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.research-list p {
+  font-size: 15px;
+}
+
+/* News */
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.news-list li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.news-list time {
+  color: var(--blue);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.68;
+}
+
+.news-list p {
+  font-size: 15.5px;
+}
+
+.news-list em {
+  color: var(--ink);
+}
+
+/* Publications */
+
+.pub-year {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 30px 0 4px;
+  color: var(--ink);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+}
+
+.pub-year::after {
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+  content: "";
+}
+
+.section-head + .pub-year {
+  margin-top: 0;
+}
+
+.pub {
+  padding: 14px 0;
+}
+
+/* Thumbnails sit in a right-hand column so every title starts on the same
+   left edge, with or without a figure. */
+.pub:has(> .pub-thumb) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 28px;
+  align-items: start;
+}
+
+.pub-thumb {
+  grid-row: 1;
+  grid-column: 2;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pub-thumb img {
+  width: 100%;
+  height: auto;
+  max-height: 96px;
+  object-fit: contain;
+}
+
+.pub-body {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.pub-title {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+.pub-title a {
+  color: var(--ink);
+}
+
+.pub-title a:hover {
+  color: var(--teal);
+}
+
+.pub-authors {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.pub-venue {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Experience and education */
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  padding: 14px 0;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--line-soft);
+}
+
+.entry h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+
+.entry h3 a {
+  color: var(--ink);
+}
+
+.entry h3 a:hover {
+  color: var(--teal);
+}
+
+.entry-role {
+  margin-top: 2px;
+  font-size: 15px;
+}
+
+.entry-supervisor {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.entry-date {
+  color: var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+/* Contact */
+
+#contact p + p {
+  margin-top: 14px;
+}
+
+.contact-email {
+  display: inline-block;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.contact-email span {
+  color: var(--blue);
+}
+
+.contact-email:hover {
+  color: var(--blue);
+}
+
+.contact-personal {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+/* Footer */
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line-soft);
+  background: var(--band);
+}
+
+/* Faint "XZ." watermark from the original site, static and decorative. */
+.site-footer::before {
+  position: absolute;
+  right: 4%;
+  bottom: -0.3em;
+  color: rgba(22, 49, 73, 0.045);
+  font-size: 180px;
+  font-weight: 800;
+  letter-spacing: -0.09em;
+  line-height: 1;
+  content: "XZ.";
+  pointer-events: none;
+}
+
+.footer-inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  max-width: calc(var(--sidebar) + var(--gap) + var(--content));
+  margin-inline: auto;
+  padding: 28px 0 32px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.footer-links {
+  margin-left: auto;
+}
+
+.site-footer p a {
+  color: var(--text);
+}
+
+.site-footer p a:hover {
+  color: var(--teal);
+}
+
+/* Tablet and phone: the sidebar becomes a top profile block. */
+
+@media (max-width: 1100px) {
+  :root {
+    --sidebar: 240px;
+    --pad: 32px;
+  }
+}
+
+@media (max-width: 899px) {
+  :root {
+    --pad: 28px;
+  }
+
+  .layout {
+    display: block;
+    padding-inline: 0;
+  }
+
+  .sidebar {
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--band);
+  }
+
+  .sidebar::before {
+    content: none;
+  }
+
+  .profile {
+    position: static;
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    grid-template-areas:
+      "top top"
+      "photo identity"
+      "photo tags"
+      "photo links"
+      "index index";
+    align-content: start;
+    column-gap: 28px;
+    max-width: calc(var(--content) + 2 * var(--pad));
+    max-height: none;
+    margin-inline: auto;
+    padding: 22px var(--pad) 24px;
+    overflow: visible;
+  }
+
+  .profile-top {
+    grid-area: top;
+  }
+
+  .portrait {
+    grid-area: photo;
+    width: 100%;
+  }
+
+  .identity {
+    grid-area: identity;
+    align-self: end;
+  }
+
+  .tags {
+    grid-area: tags;
+  }
+
+  .profile-links {
+    grid-area: links;
+    align-self: start;
+  }
+
+  .section-index {
+    grid-area: index;
+    margin-top: 22px;
+    padding-top: 14px;
+  }
+
+  .section-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 22px;
+  }
+
+  .section-index a.is-active::after {
+    content: none;
+  }
+
+  main {
+    max-width: calc(var(--content) + 2 * var(--pad));
+    margin-inline: auto;
+    padding: 44px var(--pad) 32px;
+  }
+
+  .footer-inner {
+    max-width: calc(var(--content) + 2 * var(--pad));
+    padding: 24px var(--pad) 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --pad: 20px;
+  }
+
+  body {
+    font-size: 15.5px;
+  }
+
+  .profile {
+    grid-template-columns: 120px minmax(0, 1fr);
+    grid-template-areas:
+      "top top"
+      "photo identity"
+      "tags tags"
+      "links links"
+      "index index";
+    column-gap: 18px;
+    padding-top: 18px;
+  }
+
+  .profile-top {
+    margin-bottom: 18px;
+  }
+
+  .portrait {
+    border-radius: 12px;
+  }
+
+  .identity {
+    margin-top: 0;
+  }
+
+  .identity h1 {
+    font-size: 25px;
+  }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .section-index ul {
+    gap: 2px 16px;
+  }
+
+  .section-index a::before {
+    content: none;
+  }
+
+  .about p:first-child {
+    font-size: 17px;
+  }
+
+  .section {
+    margin-top: 52px;
+  }
+
+  .section-head h2 {
+    font-size: 24px;
+  }
+
+  .research-list li,
+  .news-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .pub:has(> .pub-thumb) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .pub-thumb {
+    grid-row: 2;
+    grid-column: 1;
+    max-width: 260px;
+  }
+
+  .pub-thumb img {
+    max-height: 150px;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .entry-date {
+    grid-row: 1;
+    color: var(--blue);
+    font-size: 13px;
+  }
+
+  .contact-email {
+    font-size: 21px;
+  }
+
+  .footer-links {
+    margin-left: 0;
+  }
+}
