@@ -173,29 +173,29 @@ strong {
 main {
   max-width: calc(var(--column) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 var(--gutter) 80px;
+  padding: 0 var(--gutter) 56px;
 }
 
 /* Hero */
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 272px;
+  grid-template-columns: minmax(0, 1fr) 248px;
   grid-template-rows: auto auto 1fr;
   grid-template-areas:
     "mark     photo"
     "identity photo"
     "meta     photo";
-  column-gap: 52px;
-  padding: 64px 0 72px;
+  column-gap: 48px;
+  padding: 40px 0 44px;
 }
 
 /* The monogram is a static graphic that heads the name block. */
 .monogram {
   grid-area: mark;
-  margin: -6px 0 24px -4px;
+  margin: -4px 0 18px -3px;
   color: var(--mark);
-  font-size: 136px;
+  font-size: 112px;
   font-weight: 800;
   letter-spacing: -0.08em;
   line-height: 0.74;
@@ -213,13 +213,13 @@ main {
 h1 {
   color: var(--ink-strong);
   font-size: clamp(44px, 6vw, 62px);
-  font-weight: 780;
-  letter-spacing: -0.05em;
+  font-weight: 640;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
 .hero-role {
-  margin-top: 14px;
+  margin-top: 12px;
   color: var(--muted);
   font-size: 18px;
 }
@@ -242,7 +242,7 @@ h1 {
 .hero-meta {
   grid-area: meta;
   align-self: end;
-  padding-top: 36px;
+  padding-top: 24px;
 }
 
 .tags {
@@ -265,7 +265,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 20px;
-  margin-top: 22px;
+  margin-top: 18px;
   font-size: 14.5px;
 }
 
@@ -295,32 +295,24 @@ h1 {
 /* Sections */
 
 .section {
-  padding-top: 56px;
+  padding-top: 34px;
   border-top: 1px solid var(--line);
 }
 
 .section + .section {
-  margin-top: 56px;
+  margin-top: 40px;
 }
 
 .section-head {
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin-bottom: 30px;
-}
-
-.section-index {
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
+  margin-bottom: 18px;
 }
 
 h2 {
   color: var(--ink-strong);
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 760;
   letter-spacing: -0.04em;
   line-height: 1.15;
@@ -336,39 +328,41 @@ h2 {
 /* About */
 
 .prose p {
-  font-size: 16.5px;
-  line-height: 1.72;
+  font-size: 16px;
+  line-height: 1.68;
 }
 
 .prose p + p {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .prose .aside {
-  margin-top: 28px;
+  margin-top: 20px;
   padding-left: 16px;
   color: var(--muted);
   border-left: 2px solid var(--accent);
+  font-size: 15px;
 }
 
 /* Research */
 
 .research-list {
   display: grid;
-  gap: 26px;
+  gap: 16px;
 }
 
 .research-list h3 {
   color: var(--ink-strong);
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.35;
 }
 
 .research-list p {
-  margin-top: 6px;
+  margin-top: 3px;
   color: var(--muted);
+  font-size: 15px;
 }
 
 /* News */
@@ -378,7 +372,8 @@ h2 {
   grid-template-columns: 76px minmax(0, 1fr);
   gap: 0 20px;
   align-items: baseline;
-  padding: 13px 0;
+  padding: 9px 0;
+  font-size: 15.5px;
 }
 
 .news-list li + li {
@@ -408,7 +403,7 @@ h2 {
 /* Publications */
 
 .pub-group + .pub-group {
-  margin-top: 36px;
+  margin-top: 22px;
 }
 
 .pub-year {
@@ -429,18 +424,15 @@ h2 {
   content: "";
 }
 
+/* Every entry reserves the left thumbnail column so titles line up whether or
+   not a figure exists yet; adding one only requires its .pub-thumb link. */
 .pub {
-  padding: 16px 0;
-}
-
-/* An entry with a figure gets a right-hand thumbnail column; adding a figure
-   only requires inserting its .pub-thumb link. */
-.pub:has(> .pub-thumb) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 168px;
-  grid-template-areas: "body thumb";
+  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-areas: "thumb body";
   gap: 28px;
   align-items: start;
+  padding: 11px 0;
 }
 
 .pub-body {
@@ -459,16 +451,16 @@ h2 {
 }
 
 .pub-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 650;
   letter-spacing: -0.012em;
   line-height: 1.42;
 }
 
 .pub-authors {
-  margin-top: 5px;
+  margin-top: 3px;
   color: var(--muted);
-  font-size: 14.5px;
+  font-size: 14px;
 }
 
 .pub-authors strong {
@@ -478,8 +470,20 @@ h2 {
 .pub-venue {
   margin-top: 2px;
   color: var(--ink);
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 650;
+}
+
+.pub-links {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pub-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 /* Experience and education */
@@ -489,7 +493,7 @@ h2 {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 32px;
   align-items: baseline;
-  padding: 20px 0;
+  padding: 13px 0;
 }
 
 .entry:first-child {
@@ -505,7 +509,7 @@ h2 {
 }
 
 .entry h3 {
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 720;
   letter-spacing: -0.02em;
   line-height: 1.35;
@@ -520,7 +524,7 @@ h2 {
 }
 
 .entry-role {
-  margin-top: 4px;
+  margin-top: 2px;
   color: var(--text);
   font-size: 15px;
 }
@@ -544,14 +548,14 @@ h2 {
 .contact-lead {
   max-width: 560px;
   color: var(--text);
-  font-size: 18px;
+  font-size: 16.5px;
   line-height: 1.6;
 }
 
 .contact-email {
   display: inline-block;
-  margin-top: 22px;
-  font-size: clamp(22px, 6vw, 42px);
+  margin-top: 12px;
+  font-size: clamp(22px, 5vw, 34px);
   font-weight: 760;
   letter-spacing: -0.045em;
   line-height: 1.15;
@@ -559,7 +563,7 @@ h2 {
 }
 
 .contact-personal {
-  margin-top: 14px;
+  margin-top: 8px;
   color: var(--muted);
   font-size: 15px;
 }
@@ -574,7 +578,7 @@ h2 {
   width: calc(100% - 2 * var(--gutter));
   max-width: var(--column);
   margin: 0 auto;
-  padding: 28px 0 48px;
+  padding: 24px 0 36px;
   color: var(--muted);
   border-top: 1px solid var(--line);
   font-size: 14px;
@@ -586,8 +590,8 @@ h2 {
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) 240px;
-    column-gap: 40px;
+    grid-template-columns: minmax(0, 1fr) 224px;
+    column-gap: 36px;
   }
 }
 
@@ -624,22 +628,24 @@ h2 {
       "identity"
       "photo"
       "meta";
-    padding: 44px 0 56px;
+    padding: 32px 0 36px;
   }
 
   .monogram {
-    margin-bottom: 20px;
-    font-size: 104px;
+    margin-bottom: 16px;
+    font-size: 88px;
   }
 
+  /* A single-column phone layout would otherwise stretch the portrait to the
+     full column width; cap it so it stays a portrait, not a poster. */
   .portrait {
-    max-width: 380px;
-    margin-top: 28px;
-    aspect-ratio: 4 / 5;
+    max-width: 220px;
+    margin-top: 22px;
+    aspect-ratio: 3 / 4;
   }
 
   .hero-meta {
-    padding-top: 28px;
+    padding-top: 22px;
   }
 }
 
@@ -649,19 +655,19 @@ h2 {
   }
 
   .section {
-    padding-top: 44px;
+    padding-top: 30px;
   }
 
   .section + .section {
-    margin-top: 48px;
+    margin-top: 34px;
   }
 
   .section-head {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
 
   h2 {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .news-list li {
@@ -669,12 +675,12 @@ h2 {
     gap: 2px;
   }
 
-  .pub:has(> .pub-thumb) {
+  .pub {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "body"
-      "thumb";
-    gap: 14px;
+      "thumb"
+      "body";
+    gap: 10px;
   }
 
   .pub-thumb {

@@ -1,0 +1,873 @@
+/* Variant B2 — "Profile Sidebar, top navigation".
+   Desktop: a slim top bar (wordmark, section links, CV) and, below it, a
+   sticky profile column that holds only the identity: a large two-line name
+   over a full-width portrait. Below 900px the profile becomes a centered
+   vertical stack under the bar. */
+
+:root {
+  --ink: #1d2730;
+  --text: #3a4650;
+  --muted: #66717a;
+  --blue: #0868c9;
+  --blue-strong: #0656a6;
+  --cyan: #4b9eb7;
+  --page: #fff;
+  --band: #e9eef2;
+  --white: #fff;
+  --line: rgba(29, 39, 48, 0.12);
+  --line-soft: rgba(29, 39, 48, 0.07);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  --sidebar: 336px;
+  --content: 700px;
+  --gap: clamp(48px, 7vw, 104px);
+  --pad: 40px;
+  --header-h: 60px;
+  /* Height of everything in the viewport except the portrait (top bar
+     included); the portrait takes what is left. */
+  --sidebar-chrome: 480px;
+  --fast: 150ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--page);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color var(--fast);
+}
+
+a:hover {
+  color: var(--blue-strong);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 30;
+  top: -48px;
+  left: 8px;
+  padding: 8px 12px;
+  color: var(--white);
+  background: var(--ink);
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Wordmark: the site's own "XZ." signature, used in the top bar and footer. */
+
+.wordmark {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.wordmark:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wordmark span {
+  color: var(--blue);
+}
+
+/* Top bar. Its columns repeat the page grid, so the wordmark sits over the
+   profile column, the section links start on the reading column's edge and
+   the CV pill ends on its right edge. */
+
+.site-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--gap);
+  max-width: calc(var(--sidebar) + var(--gap) + var(--content) + 2 * var(--pad));
+  min-height: var(--header-h);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.cv-button {
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: var(--white);
+  background: var(--ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  transition: background-color var(--fast);
+}
+
+.cv-button:hover {
+  color: var(--white);
+  background: var(--blue);
+  text-decoration: none;
+}
+
+.section-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+
+.section-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--header-h);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.section-nav a:hover,
+.section-nav a.is-active {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Active section: a blue rule on the bar's bottom edge, under the link. */
+.section-nav a.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--blue);
+  content: "";
+}
+
+/* Layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, var(--content));
+  justify-content: center;
+  column-gap: var(--gap);
+  padding-inline: var(--pad);
+}
+
+/* A cool hairline halfway into the gap separates profile and reading column. */
+.sidebar {
+  position: relative;
+}
+
+.sidebar::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--gap) / -2);
+  border-right: 1px solid var(--line);
+  content: "";
+}
+
+.profile {
+  position: sticky;
+  top: var(--header-h);
+  max-height: calc(100vh - var(--header-h));
+  padding: 36px 0 28px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Scale contrast: the name opens the column at hero size, broken over two
+   lines so it fits the sidebar width. */
+.identity h1 {
+  color: var(--ink);
+  font-size: clamp(50px, 7.4vh, 68px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.name-line {
+  display: block;
+}
+
+.name-dot {
+  color: var(--blue);
+}
+
+.role {
+  margin-top: 14px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* The source photo is 2:3 (face at about 45% of its height). A 3:4 crop
+   anchored low keeps the face, the thumbs-up and the bouquet in frame. The
+   portrait fills the sidebar width on tall viewports and narrows on short
+   ones so the links below it stay in view. */
+.portrait {
+  width: clamp(200px, (100vh - var(--sidebar-chrome)) * 0.75, 100%);
+  height: auto;
+  margin-top: 24px;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  object-fit: cover;
+  object-position: 50% 90%;
+  background: var(--band);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.tags li {
+  padding: 2px 9px;
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--band);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.profile-links a:hover {
+  color: var(--blue);
+}
+
+.profile-links svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* Laptop heights (768px and below): tighter spacing around the name. */
+@media (min-width: 900px) and (max-height: 820px) {
+  :root {
+    --sidebar-chrome: 450px;
+  }
+
+  .profile {
+    padding-top: 28px;
+  }
+
+  .portrait {
+    margin-top: 20px;
+  }
+}
+
+/* Reading column */
+
+/* The lead paragraph starts level with the name. */
+.content {
+  min-width: 0;
+}
+
+main {
+  padding: 40px 0 40px;
+}
+
+.about p + p {
+  margin-top: 16px;
+}
+
+.about p:first-child {
+  color: var(--ink);
+  font-size: 18.5px;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+
+.about .photography-note {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.section {
+  margin-top: 64px;
+  scroll-margin-top: 24px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+
+.section-head > a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Research */
+
+.research-list li {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 28px;
+  padding: 16px 0;
+}
+
+.research-list li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.research-list h3 {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+.research-list p {
+  font-size: 15px;
+}
+
+/* News */
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.news-list li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.news-list time {
+  color: var(--blue);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.68;
+}
+
+.news-list p {
+  font-size: 15.5px;
+}
+
+.news-list em {
+  color: var(--ink);
+}
+
+/* Publications */
+
+.pub-year {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 30px 0 4px;
+  color: var(--ink);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+}
+
+.pub-year::after {
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+  content: "";
+}
+
+.section-head + .pub-year {
+  margin-top: 0;
+}
+
+/* Every entry reserves the left thumbnail column so titles line up whether or
+   not a figure exists yet; adding one only requires its .pub-thumb link. */
+.pub {
+  display: grid;
+  padding: 14px 0;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.pub-thumb {
+  grid-row: 1;
+  grid-column: 1;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.pub-thumb img {
+  width: 100%;
+  height: auto;
+  max-height: 96px;
+  object-fit: contain;
+}
+
+.pub-body {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.pub-title {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+.pub-title a {
+  color: var(--ink);
+}
+
+.pub-title a:hover {
+  color: var(--blue);
+}
+
+.pub-authors {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.pub-venue {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pub-links {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pub-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Experience and education */
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  padding: 14px 0;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--line-soft);
+}
+
+.entry h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+
+.entry h3 a {
+  color: var(--ink);
+}
+
+.entry h3 a:hover {
+  color: var(--blue);
+}
+
+.entry-role {
+  margin-top: 2px;
+  font-size: 15px;
+}
+
+.entry-supervisor {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.entry-date {
+  color: var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+/* Contact */
+
+#contact p + p {
+  margin-top: 14px;
+}
+
+.contact-email {
+  display: inline-block;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.contact-email span {
+  color: var(--blue);
+}
+
+.contact-email:hover {
+  color: var(--blue);
+}
+
+.contact-personal {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+/* Footer. It sits under the reading column, so the sidebar column runs to
+   the end of the page and the sticky profile is never pushed up. */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 24px 0 32px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.footer-links {
+  margin-left: auto;
+}
+
+.site-footer p a {
+  color: var(--text);
+}
+
+.site-footer p a:hover {
+  color: var(--blue);
+}
+
+/* Small desktop: a narrower sidebar keeps the reading column above 600px. */
+
+@media (max-width: 1100px) {
+  :root {
+    --sidebar: 280px;
+    --pad: 32px;
+  }
+
+  .section-nav ul {
+    column-gap: 20px;
+  }
+
+  .research-list li {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+
+/* Tablet and phone: the bar keeps the links; the profile becomes a centered
+   vertical stack, portrait first. */
+
+@media (max-width: 899px) {
+  :root {
+    --pad: 28px;
+    --header-h: 56px;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 0 28px;
+    max-width: calc(var(--content) + 2 * var(--pad));
+  }
+
+  .cv-button {
+    margin-left: auto;
+  }
+
+  .section-nav ul {
+    column-gap: 20px;
+  }
+
+  .layout {
+    display: block;
+    padding-inline: 0;
+  }
+
+  .sidebar {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sidebar::before {
+    content: none;
+  }
+
+  .profile {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: calc(var(--content) + 2 * var(--pad));
+    max-height: none;
+    margin-inline: auto;
+    padding: 32px var(--pad) 32px;
+    overflow: visible;
+    text-align: center;
+  }
+
+  /* 3:4 anchored at the bottom: the full figure shows, face a little above
+     the middle, thumbs-up and bouquet running to the lower edge. */
+  .portrait {
+    order: -1;
+    width: clamp(220px, 64vw, 260px);
+    margin: 0 0 24px;
+    border-radius: 18px;
+    object-position: 50% 100%;
+  }
+
+  .identity h1 {
+    font-size: clamp(38px, 12vw, 60px);
+    line-height: 1;
+  }
+
+  .name-line {
+    display: inline;
+  }
+
+  .role {
+    margin-top: 10px;
+  }
+
+  .tags {
+    justify-content: center;
+    max-width: 460px;
+    margin-top: 16px;
+  }
+
+  .profile-links {
+    justify-content: center;
+    gap: 4px 18px;
+    max-width: 480px;
+  }
+
+  main {
+    max-width: calc(var(--content) + 2 * var(--pad));
+    margin-inline: auto;
+    padding: 44px var(--pad) 32px;
+  }
+
+  .footer-inner {
+    max-width: calc(var(--content) + 2 * var(--pad));
+    margin-inline: auto;
+    padding: 24px var(--pad) 28px;
+  }
+}
+
+/* Phones: the links wrap onto a second row of the bar, so the bar scrolls
+   away with the page instead of covering a large part of a small screen. */
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  .site-header {
+    position: static;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 14px 10px;
+  }
+
+  .section-nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 10px;
+  }
+
+  .section-nav ul {
+    gap: 2px 18px;
+  }
+
+  .section-nav a {
+    min-height: 0;
+    line-height: 1.7;
+  }
+
+  .section-nav a.is-active::after {
+    bottom: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --pad: 20px;
+  }
+
+  body {
+    font-size: 15.5px;
+  }
+
+  .profile {
+    padding-top: 26px;
+  }
+
+  .about p:first-child {
+    font-size: 17px;
+  }
+
+  .section {
+    margin-top: 52px;
+  }
+
+  .section-head h2 {
+    font-size: 24px;
+  }
+
+  .research-list li,
+  .news-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .pub {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .pub-thumb,
+  .pub-body {
+    grid-row: auto;
+    grid-column: 1;
+    max-width: 260px;
+  }
+
+  .pub-thumb img {
+    max-height: 150px;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .entry-date {
+    grid-row: 1;
+    color: var(--blue);
+    font-size: 13px;
+  }
+
+  .contact-email {
+    font-size: 21px;
+  }
+
+  .footer-links {
+    margin-left: 0;
+  }
+}
