@@ -60,7 +60,7 @@ body {
   background: var(--page);
   font-family: var(--font);
   font-size: 16px;
-  line-height: 1.68;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -389,7 +389,7 @@ strong {
 main {
   max-width: calc(var(--content) + 2 * var(--pad));
   margin-inline: auto;
-  padding: 72px var(--pad) 40px;
+  padding: 30px var(--pad) 40px;
 }
 
 @media (min-width: 1280px) {
@@ -399,18 +399,18 @@ main {
 }
 
 .about p + p {
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
-.about p:first-child {
+.about .section-head + p {
   color: var(--ink);
   font-size: 18.5px;
   letter-spacing: -0.01em;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .about .photography-note {
-  margin-top: 28px;
+  margin-top: 22px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -471,7 +471,22 @@ main {
   font-size: 15px;
 }
 
-/* News */
+/* News: a fixed-height scroll box so the list can grow without pushing the
+   page down; the height cuts the next row in half as a cue to scroll. */
+
+.news-list {
+  max-height: 232px;
+  padding-right: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--line);
+}
+
+.news-list:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
 
 .news-list li {
   display: grid;
@@ -489,7 +504,7 @@ main {
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   font-weight: 650;
-  line-height: 1.68;
+  line-height: 1.58;
 }
 
 .news-list p {
@@ -530,8 +545,8 @@ main {
 .pub {
   display: grid;
   padding: 14px 0;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 26px;
   align-items: start;
 }
 
@@ -547,8 +562,6 @@ main {
 .pub-thumb img {
   width: 100%;
   height: auto;
-  max-height: 96px;
-  object-fit: contain;
 }
 
 .pub-body {
@@ -578,15 +591,33 @@ main {
 }
 
 .pub-venue {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   color: var(--blue);
   font-size: 14px;
   font-weight: 600;
 }
 
-.pub-links {
-  margin-top: 2px;
-  font-size: 14px;
-  font-weight: 600;
+.pub-code {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  line-height: 0;
+}
+
+.pub-code:hover {
+  color: var(--ink);
+}
+
+.pub-code svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .pub-note {
@@ -601,11 +632,7 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 24px;
-  padding: 14px 0;
-}
-
-.entry + .entry {
-  border-top: 1px solid var(--line-soft);
+  padding: 8px 0;
 }
 
 .entry h3 {
@@ -818,6 +845,11 @@ main {
 }
 
 @media (max-width: 600px) {
+  /* Stacked news rows are taller on phones; keep about three in view. */
+  .news-list {
+    max-height: 300px;
+  }
+
   :root {
     --pad: 20px;
   }
@@ -838,7 +870,7 @@ main {
     gap: 2px 16px;
   }
 
-  .about p:first-child {
+  .about .section-head + p {
     font-size: 17px;
   }
 
@@ -865,7 +897,10 @@ main {
   .pub-body {
     grid-row: auto;
     grid-column: 1;
-    max-width: 260px;
+  }
+
+  .pub-thumb {
+    max-width: 360px;
   }
 
   .pub-thumb img {

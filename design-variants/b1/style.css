@@ -841,7 +841,10 @@ main {
   .pub-body {
     grid-row: auto;
     grid-column: 1;
-    max-width: 260px;
+  }
+
+  .pub-thumb {
+    max-width: 360px;
   }
 
   .pub-thumb img {
