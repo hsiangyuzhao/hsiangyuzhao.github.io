@@ -402,13 +402,6 @@ main {
   margin-top: 12px;
 }
 
-.about .section-head + p {
-  color: var(--ink);
-  font-size: 18.5px;
-  letter-spacing: -0.01em;
-  line-height: 1.5;
-}
-
 .about .photography-note {
   margin-top: 22px;
   padding-top: 18px;
@@ -868,10 +861,6 @@ main {
 
   .section-index ul {
     gap: 2px 16px;
-  }
-
-  .about .section-head + p {
-    font-size: 17px;
   }
 
   .section {
