@@ -672,35 +672,6 @@ main {
   white-space: nowrap;
 }
 
-/* Contact */
-
-#contact p + p {
-  margin-top: 14px;
-}
-
-.contact-email {
-  display: inline-block;
-  color: var(--ink);
-  font-size: 26px;
-  font-weight: 740;
-  letter-spacing: -0.035em;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.contact-email span {
-  color: var(--blue);
-}
-
-.contact-email:hover {
-  color: var(--blue);
-}
-
-.contact-personal {
-  color: var(--muted);
-  font-size: 14.5px;
-}
-
 /* Footer */
 
 .site-footer {
@@ -914,10 +885,6 @@ main {
     grid-row: 1;
     color: var(--blue);
     font-size: 13px;
-  }
-
-  .contact-email {
-    font-size: 21px;
   }
 
   .footer-links {
