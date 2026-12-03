@@ -632,9 +632,21 @@ main {
 
 .entry {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 16px;
   padding: 8px 0;
+}
+
+/* Official institution marks, boxed on white so crests and app icons sit at
+   the same visual size. */
+.entry-logo {
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  object-fit: contain;
 }
 
 .entry h3 {
@@ -892,14 +904,25 @@ main {
   }
 
   .entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 2px 14px;
+  }
+
+  .entry-logo {
+    grid-row: 1 / span 2;
+    width: 36px;
+    height: 36px;
   }
 
   .entry-date {
     grid-row: 1;
+    grid-column: 2;
     color: var(--blue);
     font-size: 13px;
+  }
+
+  .entry-body {
+    grid-column: 2;
   }
 
   .footer-links {
